@@ -1,2 +1,16 @@
 # Portfolio-Optimisation-using-Predict-then-optimise-PTO-framework
-Model -> Predict -> Optimise -> Evaluate (APOP loss) -> Select Next Model
+
+Financial portfolio management has traditionally relied on the Predict-then-Optimize (PtO) paradigm, in which machine learning models are trained to forecast future asset returns and the resulting predictions are subsequently used in an optimization model such as the Markowitz mean–variance optimizer. While intuitive, this sequential process assumes that minimizing forecast error automatically leads to better investment decisions , an assumption that often fails in practice. Small prediction errors can translate into large deviations in optimized portfolio weights, resulting in unstable allocations and poor real-world performance.
+To address this limitation, this study develops and implements a decision-aware learning framework called Advanced Prediction and Optimization for Portfolio Allocation (APOP). The APOP framework integrates predictive modeling and portfolio optimization into a unified, data-driven architecture that explicitly evaluates and minimizes decision loss rather than purely statistical error. This approach ensures that the learning process is directly aligned with the downstream optimization objective, thereby improving the quality of portfolio decisions under uncertainty.
+
+The dataset comprises daily price data of NIFTY50 stocks covering the period January 2013 to May 2025. From this data, daily and monthly simple and logarithmic returns were derived, followed by systematic feature engineering to construct lagged returns, momentum, volatility, moving average ratios, and a market factor.
+To manage covariance instability in high-dimensional return matrices, a Ledoit–Wolf shrinkage covariance estimator was implemented, providing robust risk estimates as inputs to the optimization model. The portfolio optimization stage employs Sequential Least Squares Programming (SLSQP) to solve the constrained mean–variance optimization (MVO) problem under realistic non-short-selling constraints.
+
+
+The model evaluation was performed through a rolling walk-forward simulation to mimic real-world investment conditions. For each test window, per-asset regression models generated predicted returns, which were then optimized to derive portfolio weights. Performance was assessed on realized returns, volatility, Sharpe ratio, turnover, and most importantly, the APOP decision loss i.e. the difference between the realized portfolio objective using predicted versus true returns.
+
+Model → Predict → Optimize → Evaluate (APOP loss) → Select next model
+
+Empirical findings demonstrate that the APOP model outperforms the traditional PtO baseline in both risk-adjusted returns and decision quality. The proposed framework achieved a Sharpe ratio improvement of over 50%, reduced decision loss by nearly two-thirds, and produced smoother portfolio weight transitions, leading to lower turnover and transaction costs. These results validate the hypothesis that incorporating decision-aware learning principles enhances both predictive and prescriptive performance in portfolio management.
+
+From a managerial perspective, this study offers a pragmatic blueprint for integrating machine learning and optimization in financial decision systems. By explicitly coupling prediction and optimization, the APOP framework bridges the gap between forecasting accuracy and economic utility, paving the way for more robust, interpretable, and cost-efficient algorithmic investment strategies.
